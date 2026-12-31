@@ -1,0 +1,41 @@
+.kill-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.kill-row { display: flex; align-items: center; gap: .6rem; min-height: 36px; padding: 0 .5rem 0 0; border-radius: var(--radius-sm); color: inherit; text-decoration: none; }
+.kill-other .kill-card, .kill-row.kill-other[style*="--killer"] .kill-card { background: none; color: var(--muted); }
+.kill-other .avatar, .kill-other .weapon-icon, .kill-other .kill-order { opacity: .5; }
+a.kill-row:hover, .kill-row.kill-hover { background: var(--raised); }
+.kill-order { flex: none; width: 20px; height: 20px; }
+.kill-order-on { display: grid; place-items: center; border-radius: 50%; background: var(--team); color: var(--bg); font-size: .75rem; font-weight: 750; }
+.kill-time { flex: none; min-width: 2.1rem; color: var(--muted); font-size: .85rem; }
+.kill-card { display: flex; align-items: center; gap: .6rem; min-width: 0; min-height: 34px; padding: 3px .5rem 3px 4px; border-radius: var(--radius-sm); background: var(--raised); font-size: .88rem; font-weight: 600; }
+.kill-time + .kill-card { flex: 1; display: grid; grid-template-columns: 10.5rem 6.5rem minmax(0, 1fr) auto; }
+.kill-time + .kill-card > * { grid-row: 1; }
+.kill-time + .kill-card > .kill-killer { grid-column: 1; }
+.kill-time + .kill-card > .kill-how { grid-column: 2; }
+.kill-time + .kill-card > .kill-tags { grid-column: 4; }
+.kill-time + .kill-card > .kill-assists { grid-column: 1; justify-self: end; }
+.kill-row[style*="--killer"] .kill-card { background: color-mix(in srgb, var(--killer) 17%, var(--surface)); }
+.kill-who { display: inline-flex; align-items: center; gap: .45rem; white-space: nowrap; }
+.kill-victim { min-width: 0; overflow: hidden; }
+.kill-victim > span:last-child { overflow: hidden; text-overflow: ellipsis; }
+.kill-assists { display: inline-flex; margin-left: -.3rem; }
+.kill-assists .avatar { width: 18px; height: 18px; border-width: 1px; }
+.kill-assists .avatar + .avatar { margin-left: -5px; }
+.kill-how { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; color: var(--text); }
+.kill-how .weapon-icon { width: 3.6rem; height: 1.1rem; }
+.kill-spike { grid-column: 2; color: var(--spike); }
+.kill-tags { display: flex; gap: 4px; margin-left: auto; }
+.kill-tag { display: grid; place-items: center; min-width: 24px; height: 24px; padding: 0 .3rem; border-radius: 5px; background: color-mix(in srgb, var(--text) 10%, transparent); color: var(--text); font-size: .72rem; font-weight: 700; }
+.kill-alive { flex: none; min-width: 1.8rem; color: var(--muted); font-size: .82rem; text-align: right; }
+
+@media (max-width: 760px) {
+  .kill-row { gap: .4rem; padding-right: 0; min-height: 40px; }
+  .kill-who { gap: .3rem; font-size: .78rem; }
+  .kill-who .avatar { width: 22px; height: 22px; }
+  .kill-card { gap: .35rem; padding-right: .25rem; }
+  .kill-time + .kill-card { grid-template-columns: 5.4rem 3.2rem minmax(0, 1fr) auto; }
+  .kill-how { gap: .2rem; }
+  .kill-how .weapon-icon { width: 2.1rem; }
+  .kill-tags { gap: 2px; }
+  .kill-tag { min-width: 20px; height: 20px; padding: 0 .15rem; background: none; }
+  .kill-alive, .kill-time + .kill-card > .kill-assists { display: none; }
+}

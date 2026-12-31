@@ -1,0 +1,3 @@
+.aim-graph.move-graph canvas { height: 56px; }
+.dv-graph + .dv-graph { padding-top: 0; border-top: 0; }
+.move-graph .aim-graph__now { font-size: .68rem; white-space: nowrap; }

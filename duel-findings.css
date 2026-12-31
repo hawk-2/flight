@@ -1,0 +1,25 @@
+.df { display: flex; align-items: flex-start; gap: .5rem; }
+.df ul { flex: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.df-card { width: 100%; height: 100%; align-items: flex-start; justify-content: flex-start; gap: .7rem; padding: .65rem .85rem; border: 0; border-radius: var(--radius); background: var(--surface); text-align: left; font-weight: 400; }
+.df-card > .glyph { flex: none; width: 20px; height: 20px; margin-top: .1rem; color: var(--muted); }
+.df-fix > .glyph { color: var(--bad); }
+.df-good > .glyph { color: var(--good); }
+.df-card[aria-current="true"] { box-shadow: inset 0 0 0 1.5px var(--text); }
+.df-text { display: grid; gap: .1rem; min-width: 0; color: var(--muted); }
+.df-text strong { font-size: .92rem; font-weight: 650; color: var(--text); }
+.df-better { display: flex; align-items: baseline; gap: .35rem; color: var(--text); }
+.df-better .glyph { flex: none; align-self: center; width: 14px; height: 14px; color: var(--shot); }
+.df-none { flex: 1; display: flex; align-items: center; gap: .5rem; min-height: 34px; color: var(--muted); font-size: .85rem; }
+
+.df-overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.df-line { stroke: var(--bad); stroke-width: 2; stroke-dasharray: 5 4; }
+.df-ring { fill: none; stroke: var(--text); stroke-width: 2; }
+.df-dot { fill: var(--bad); stroke: var(--bg); stroke-width: 1.5; }
+.df-label { fill: var(--text); font-size: 14px; font-weight: 700; text-anchor: middle; paint-order: stroke; stroke: rgb(11 16 20 / .85); stroke-width: 4px; }
+
+.dv-flag { position: absolute; top: 50%; width: 22px; height: 22px; min-height: 0; margin: -11px; padding: 0; border: 0; border-radius: 50%; background: none; }
+.dv-flag::before { content: ''; width: 9px; height: 9px; transform: rotate(45deg); background: var(--bad); box-shadow: 0 0 0 2px var(--bg); }
+.dv-flag:hover { background: none; }
+.dv-flag:hover::before { background: var(--text); }
+.dv-lane-flags { height: 14px; }
+@media (max-width: 760px) { .dv-player { scroll-margin-top: 100px; } }

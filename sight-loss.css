@@ -1,0 +1,6 @@
+/* Under the header buttons and the map, over the 3D view and its crosshair. */
+.sight-white { position: absolute; inset: 0; background: #fff; pointer-events: none; }
+.sight-who { position: absolute; left: 50%; top: .75rem; display: flex; gap: .4rem; translate: -50% 0; pointer-events: none; }
+.sight-who span { display: flex; align-items: center; gap: .35rem; padding: .2rem .6rem .2rem .25rem; border-radius: 99px; color: var(--text); background: rgb(11 16 20 / .82); font-size: .85rem; font-weight: 650; }
+.sight-who span[hidden] { display: none; }
+@media (max-width: 760px) { .sight-who { top: auto; bottom: .5rem; } }

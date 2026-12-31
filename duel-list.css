@@ -1,0 +1,31 @@
+.duel-list-panel { display: flex; flex-direction: column; gap: .6rem; min-width: 0; min-height: 0; height: 100%; }
+.duel-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
+.duel-tools .segmented { background: var(--surface); }
+.duel-step { display: flex; align-items: center; gap: .35rem; }
+.duel-step button { width: 34px; padding: 0; }
+.duel-place { min-width: 4.2rem; text-align: center; font-size: .8rem; color: var(--muted); }
+
+.duel-list { list-style: none; margin: 0; padding: 0; display: grid; align-content: start; gap: 2px; min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+.duel-list button { display: grid; grid-template-columns: 2.6rem 26px minmax(0, 1fr) 26px; justify-items: center; gap: .5rem; width: 100%; min-height: 46px; padding: .3rem .5rem .3rem .65rem; border-color: transparent; background: var(--surface); }
+.duel-list.with-marks button { grid-template-columns: 2.6rem 26px minmax(0, 1fr) 26px 1.3rem; }
+.duel-list button:hover { background: var(--raised); }
+.duel-list button[aria-current="true"] { background: var(--raised); border-color: var(--text); }
+.duel-when { justify-self: start; display: grid; line-height: 1.2; text-align: left; font-weight: 650; }
+.duel-when small { font-size: .7rem; font-weight: 500; color: var(--muted); }
+.duel-gun { display: grid; place-items: center; min-width: 0; font-size: .72rem; color: var(--muted); }
+.duel-gun .weapon-icon { width: 100%; max-width: 4rem; height: 1.1rem; }
+.duel-list .beaten { opacity: .45; }
+.duel-mark { color: var(--muted); }
+.duel-mark .glyph { display: block; width: 18px; height: 18px; stroke-width: 3; }
+.duel-mark.won { color: var(--good); }
+.duel-mark.lost { color: var(--bad); }
+
+/* Above the view it becomes a strip, so the view stays on the first screen. */
+@media (max-width: 1000px) {
+  .duel-place { min-width: 3.4rem; }
+  .duel-step { gap: .1rem; }
+  .duel-list { display: flex; gap: .35rem; overflow: auto hidden; scrollbar-width: none; margin: 0 -.75rem; padding: 0 .75rem; }
+  .duel-list li { flex: none; }
+  .duel-list button { display: flex; gap: .4rem; min-height: 44px; padding: .25rem .55rem; }
+  .duel-gun .weapon-icon { width: 2.6rem; }
+}

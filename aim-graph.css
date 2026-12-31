@@ -1,0 +1,5 @@
+.aim-graph { display: grid; grid-template-columns: var(--dv-gutter, 2.4rem) minmax(0, 1fr); align-items: center; }
+.aim-graph__side { display: grid; justify-items: center; gap: .1rem; }
+.aim-graph__now { font-size: .75rem; font-weight: 650; }
+.aim-graph canvas { display: block; width: 100%; height: 84px; cursor: ew-resize; touch-action: pan-y; user-select: none; }
+.aim-graph__empty { color: var(--muted); font-size: .8rem; padding: .75rem; }

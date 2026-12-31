@@ -1,0 +1,19 @@
+.dr-glow { position: absolute; inset: 0; pointer-events: none; }
+.dr-glow.dr-won { box-shadow: inset 0 0 70px 6px var(--good); opacity: .6; }
+.dr-glow.dr-lost { box-shadow: inset 0 0 90px 12px var(--red); opacity: .75; }
+.dr-card { position: absolute; left: 50%; top: .75rem; transform: translateX(-50%); display: grid; justify-items: center; gap: .3rem; padding: .5rem 1rem .6rem; border-radius: var(--radius); background: rgb(11 16 20 / .88); font-size: .9rem; font-weight: 650; white-space: nowrap; pointer-events: none; }
+.dr-verdict { display: inline-flex; align-items: center; gap: .4rem; font-size: 1.15rem; line-height: 1.2; }
+.dr-won .dr-verdict { color: var(--good); }
+.dr-lost .dr-verdict { color: var(--bad); }
+.dr-kill, .dr-victim { display: inline-flex; align-items: center; gap: .5rem; }
+.dr-victim { color: var(--muted); }
+.dr-victim .avatar { opacity: .45; }
+.dr-why { list-style: none; margin: 0; padding: 0; display: grid; justify-items: center; font-size: .78rem; font-weight: 500; line-height: 1.45; }
+.dr-glow[hidden], .dr-card[hidden], .dr-down[hidden] { display: none; }
+/* Just above the head it marks. */
+.dr-down { position: absolute; left: -15px; top: -48px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: rgb(11 16 20 / .88); color: var(--good); pointer-events: none; }
+@media (max-width: 760px) {
+  .dr-card { top: auto; bottom: .5rem; gap: .15rem; padding: .3rem .75rem .4rem; font-size: .8rem; }
+  .dr-verdict { font-size: 1rem; }
+  .dr-why { font-size: .72rem; line-height: 1.35; }
+}
